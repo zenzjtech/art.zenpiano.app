@@ -41,7 +41,9 @@ modules:
       - cp art.zenpiano.app.desktop /app/share/applications/art.zenpiano.app.desktop
       
       - mkdir -p /app/bin
-      - ln -s /app/zen-virtual-piano /app/bin/zen-virtual-piano
+      - echo '#!/bin/sh' > /app/bin/zen-virtual-piano
+      - echo 'exec /app/zen-virtual-piano --no-sandbox "$@"' >> /app/bin/zen-virtual-piano
+      - chmod +x /app/bin/zen-virtual-piano
     sources:
       - type: file
         url: https://github.com/zenzjtech/art.zenpiano.app/releases/download/v1.0.2/zen-virtual-piano_1.0.2_amd64.deb
