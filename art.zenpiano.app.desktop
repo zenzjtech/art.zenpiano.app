@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=Zen Virtual Piano
+Exec=zen-virtual-piano %U
+Terminal=false
+Type=Application
+Icon=art.zenpiano.app
+StartupWMClass=Zen Virtual Piano
+Comment=A professional virtual piano application with 68 keys and high-quality audio
+Categories=Music;AudioVideo;
+MimeType=x-scheme-handler/zen-piano;

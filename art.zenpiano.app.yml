@@ -1,0 +1,51 @@
+app-id: art.zenpiano.app
+runtime: org.freedesktop.Platform
+runtime-version: '24.08'
+sdk: org.freedesktop.Sdk
+base: org.electronjs.Electron2.BaseApp
+base-version: '24.08'
+command: zen-virtual-piano
+separate-locales: false
+finish-args:
+  - --share=ipc
+  - --socket=x11
+  - --socket=wayland
+  - --socket=pulseaudio
+  - --share=network
+  - --device=dri
+  - --talk-name=org.freedesktop.Notifications
+
+modules:
+  - name: zen-virtual-piano
+    buildsystem: simple
+    build-commands:
+      # Extract the .deb file (it's a 'file' source now, not 'archive' because archive assumes tar/zip)
+      - ar x zen-virtual-piano_1.0.2_amd64.deb
+      - tar xf data.tar.xz
+      - cp -r opt/Zen\ Virtual\ Piano/* /app/
+      - cp -r usr/share/* /app/share/ || true
+      
+      # Install the icon
+      - mkdir -p /app/share/icons/hicolor/512x512/apps/
+      - cp art.zenpiano.app.png /app/share/icons/hicolor/512x512/apps/art.zenpiano.app.png
+      
+      # Install AppStream metadata
+      - mkdir -p /app/share/metainfo/
+      - cp art.zenpiano.app.metainfo.xml /app/share/metainfo/art.zenpiano.app.metainfo.xml
+      
+      # Install desktop file
+      - mkdir -p /app/share/applications/
+      - cp art.zenpiano.app.desktop /app/share/applications/art.zenpiano.app.desktop
+      
+      - mkdir -p /app/bin
+      - ln -s /app/zen-virtual-piano /app/bin/zen-virtual-piano
+    sources:
+      - type: file
+        url: https://github.com/zenzjtech/art.zenpiano.app/releases/download/v1.0.2/zen-virtual-piano_1.0.2_amd64.deb
+        sha256: f7d54e0b03bd5596233acd1d04070a4e8aee2100cdc5ccd20851f53ab812ce3f # Note: This SHA needs to be updated if version changed
+      - type: file
+        path: build/icons/art.zenpiano.app.png
+      - type: file
+        path: art.zenpiano.app.metainfo.xml
+      - type: file
+        path: art.zenpiano.app.desktop
