@@ -33,12 +33,36 @@
 
   <url type="homepage">https://zenpiano.art</url>
   <url type="bugtracker">https://github.com/zenzjtech/zen-virtual-piano-landingpage/issues</url>
+  <url type="vcs-browser">https://github.com/zenzjtech/art.zenpiano.app</url>
+
+  <categories>
+    <category>AudioVideo</category>
+    <category>Music</category>
+    <category>Education</category>
+  </categories>
+
+  <keywords>
+    <keyword>piano</keyword>
+    <keyword>music</keyword>
+    <keyword>virtual</keyword>
+    <keyword>instrument</keyword>
+    <keyword>synth</keyword>
+    <keyword>audio</keyword>
+    <keyword>recording</keyword>
+  </keywords>
+
+  <branding>
+    <color type="primary" scheme_preference="light">#2D2420</color>
+    <color type="primary" scheme_preference="dark">#2D2420</color>
+  </branding>
 
   <provides>
     <binary>zen-virtual-piano</binary>
   </provides>
 
-  <developer_name>Zen Analytics</developer_name>
+  <developer id="art.zenpiano">
+    <name>Zen Analytics</name>
+  </developer>
 
   <content_rating type="oars-1.1" />
 
