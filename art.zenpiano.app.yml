@@ -8,7 +8,7 @@ command: zen-virtual-piano
 separate-locales: false
 finish-args:
   - --share=ipc
-  - --socket=x11
+  - --socket=fallback-x11
   - --socket=wayland
   - --socket=pulseaudio
   - --share=network
@@ -47,10 +47,13 @@ modules:
     sources:
       - type: file
         url: https://github.com/zenzjtech/art.zenpiano.app/releases/download/v1.0.2/zen-virtual-piano_1.0.2_amd64.deb
-        sha256: ec78fd01cfb48503b08714b0e472d4201667a6691b9d43465f019d5d9a7cc734 # Note: This SHA needs to be updated if version changed
+        sha256: 90885ef2e1ea1c38b75a2d256dd42bb628556ade430cd94be236b17fd8cf01af # Note: This SHA needs to be updated if version changed
       - type: file
         path: art.zenpiano.app.png
       - type: file
         path: art.zenpiano.app.metainfo.xml
       - type: file
         path: art.zenpiano.app.desktop
+      - type: file
+        url: https://zenpiano.art/images/screenshots/1.png
+        sha256: b0efd62ec1402e8466ce39d6f161c37245d0dd3b932360b9f9832b9080aba971
