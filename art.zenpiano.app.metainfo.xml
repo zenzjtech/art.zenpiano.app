@@ -2,7 +2,7 @@
 <component type="desktop-application">
   <id>art.zenpiano.app</id>
   <metadata_license>CC0-1.0</metadata_license>
-  <project_license>LicenseRef-proprietary</project_license>
+  <project_license>LicenseRef-proprietary=https://zenpiano.art/legal/</project_license>
   <name>Zen Virtual Piano</name>
   <summary>A professional virtual piano application with 68 keys and high-quality audio</summary>
 
@@ -15,7 +15,7 @@
       <li>68-Key Range (C2-C7): A full-sized experience perfect for complex arrangements.</li>
       <li>Zero Latency Audio: Optimized for instant response and realistic sound.</li>
       <li>Multiple Instruments: Studio-quality piano and other instrument sounds.</li>
-      <li>Recording &amp; Practice Tools: Built for musicians and learners alike.</li>
+      <li>Recording and Practice Tools: Built for musicians and learners alike.</li>
     </ul>
     <p>
       Note: This application is proprietary. This Flatpak is a repackaged version of the official binaries.
@@ -26,19 +26,22 @@
 
   <screenshots>
     <screenshot type="default">
-      <caption>The main piano interface</caption>
-      <image>https://raw.githubusercontent.com/zenzjtech/zen-virtual-piano-landingpage/master/public/screenshot/piano-main.png</image>
+      <caption>The main piano interface with 68 keys, music sheet and other features</caption>
+      <image>https://zenpiano.art/images/screenshots/1.png</image>
     </screenshot>
   </screenshots>
 
   <url type="homepage">https://zenpiano.art</url>
-  <url type="bugtracker">https://github.com/zenzjtech/zen-virtual-piano-landingpage/issues</url>
+  <url type="faq">https://zenpiano.art/#faq</url>
+  <url type="bugtracker">https://github.com/zenzjtech/art.zenpiano.app/issues</url>
   <url type="vcs-browser">https://github.com/zenzjtech/art.zenpiano.app</url>
 
   <categories>
     <category>AudioVideo</category>
-    <category>Music</category>
+    <category>Audio</category>
     <category>Education</category>
+    <category>Art</category>
+    <category>Music</category>
   </categories>
 
   <keywords>
@@ -61,13 +64,28 @@
   </provides>
 
   <developer id="art.zenpiano">
-    <name>Zen Analytics</name>
+    <name>Zen Craft</name>
   </developer>
 
   <content_rating type="oars-1.1" />
 
   <releases>
-    <release version="1.0.2" date="2026-01-06" />
+    <release version="1.0.2" date="2026-01-09">
+      <description>
+        <ul>
+          <li>Fixed application title and window management for Flatpak</li>
+          <li>Updated metadata for AppStream compliance</li>
+          <li>Improved audio latency and performance</li>
+        </ul>
+      </description>
+    </release>
     <release version="1.0.1" date="2026-01-04" />
   </releases>
+  <!-- ONLY desktop supported -->
+  <requires>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <!-- ONLY desktop supported -->
+    <display_length compare="ge">768</display_length>    
+  </requires>  
 </component>
