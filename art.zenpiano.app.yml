@@ -47,7 +47,7 @@ modules:
     sources:
       - type: file
         url: https://github.com/zenzjtech/art.zenpiano.app/releases/download/v1.0.2/zen-virtual-piano_1.0.2_amd64.deb
-        sha256: 27bba773df9239462f8096d3ed3b04873a709b6a1d2f85161b2571b357a05495 # Note: This SHA needs to be updated if version changed
+        sha256: ec78fd01cfb48503b08714b0e472d4201667a6691b9d43465f019d5d9a7cc734 # Note: This SHA needs to be updated if version changed
       - type: file
         path: art.zenpiano.app.png
       - type: file
